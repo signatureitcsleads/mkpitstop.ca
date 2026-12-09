@@ -1,0 +1,5 @@
+# SMTP login/password – upload to the server by hand, never commit
+form-config.php
+# Leads saved when SMTP fails (contain customer details)
+form-backup/
+.DS_Store

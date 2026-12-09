@@ -1,0 +1,16 @@
+/* Small additions on top of the original page styles. */
+
+/* Spam trap field in the lead forms: hidden from people, visible to bots. */
+.hp-field {
+  position: absolute !important;
+  left: -9999px !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+}
+
+/* Submit button while the form is sending. */
+form.js-lead-form [type="submit"][disabled] {
+  opacity: .7;
+  cursor: wait;
+}

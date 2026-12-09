@@ -1,0 +1,39 @@
+# MK PIT STOP static site
+Options -Indexes
+DirectoryIndex index.html index.php
+
+# Saved leads (only written if SMTP fails) are never served.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^form-backup(/|$) - [F,L]
+</IfModule>
+
+# Edits to config.js show up immediately; images/CSS/JS can be cached.
+<IfModule mod_headers.c>
+  <FilesMatch "config\.js$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType image/avif "access plus 30 days"
+  ExpiresByType font/woff2 "access plus 1 year"
+</IfModule>
+
+# Never serve the SMTP config file
+<Files "form-config.php">
+  Require all denied
+</Files>
+
+# SMTP settings file is never served
+<Files "form-config.php">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Deny from all
+  </IfModule>
+</Files>
